@@ -1,0 +1,11 @@
+streamlit
+pandas
+numpy
+altair
+joblib
+pillow
+openai
+scikit-learn==1.9.1
+xgboost==3.4.1
+tensorflow-cpu==2.22.0
+opencv-python-headless
