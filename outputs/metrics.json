@@ -1,0 +1,628 @@
+{
+  "dataset": {
+    "rows": 230400,
+    "cycles": 240,
+    "new_farm_rows": 57600,
+    "yield_cycles": 1000,
+    "label_share": {
+      "Healthy": 0.5796,
+      "Heat stress": 0.0984,
+      "High humidity / fungal risk": 0.0625,
+      "Nutrient deficiency (low EC)": 0.0516,
+      "Low light": 0.0486,
+      "Water stress": 0.0455,
+      "Nutrient excess (high EC)": 0.0428,
+      "pH imbalance": 0.0417,
+      "Cold stress": 0.0293
+    },
+    "fault_share": {
+      "none": 0.4334,
+      "nutrient_depletion": 0.1244,
+      "overcast_low_light": 0.0978,
+      "ph_drift": 0.0771,
+      "ventilation_failure": 0.0697,
+      "over_dosing": 0.064,
+      "low_reservoir": 0.0398,
+      "smog_low_light": 0.032,
+      "cooling_failure": 0.0193,
+      "cold_snap": 0.0188,
+      "pump_failure": 0.0168,
+      "load_shedding": 0.0068
+    }
+  },
+  "classification": [
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.9212,
+      "precision_macro": 0.8591,
+      "recall_macro": 0.8971,
+      "f1_macro": 0.8771,
+      "f1_weighted": 0.9224,
+      "train_s": 2.0835,
+      "infer_ms_per_1000": 0.1759,
+      "train_rows": 44995
+    },
+    {
+      "model": "SVM (RBF)",
+      "accuracy": 0.8869,
+      "precision_macro": 0.8246,
+      "recall_macro": 0.8676,
+      "f1_macro": 0.8439,
+      "f1_weighted": 0.8894,
+      "train_s": 3.1158,
+      "infer_ms_per_1000": 336.9903,
+      "train_rows": 16009
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.9428,
+      "precision_macro": 0.9072,
+      "recall_macro": 0.9104,
+      "f1_macro": 0.9086,
+      "f1_weighted": 0.943,
+      "train_s": 27.4612,
+      "infer_ms_per_1000": 7.2636,
+      "train_rows": 44995
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.9472,
+      "precision_macro": 0.9154,
+      "recall_macro": 0.9235,
+      "f1_macro": 0.9194,
+      "f1_weighted": 0.9474,
+      "train_s": 10.1381,
+      "infer_ms_per_1000": NaN,
+      "train_rows": 44995
+    },
+    {
+      "model": "Random Forest (raw sensors only)",
+      "accuracy": 0.861,
+      "precision_macro": 0.7975,
+      "recall_macro": 0.7721,
+      "f1_macro": 0.7667,
+      "f1_weighted": 0.8487,
+      "train_s": 7.8898,
+      "infer_ms_per_1000": 9.0322,
+      "train_rows": 44995
+    }
+  ],
+  "classification_best": "XGBoost",
+  "classification_report_best": {
+    "Healthy": {
+      "precision": 0.9751,
+      "recall": 0.9657,
+      "f1-score": 0.9704,
+      "support": 39204.0
+    },
+    "Water stress": {
+      "precision": 0.9272,
+      "recall": 0.9304,
+      "f1-score": 0.9288,
+      "support": 3205.0
+    },
+    "Heat stress": {
+      "precision": 0.9342,
+      "recall": 0.9472,
+      "f1-score": 0.9406,
+      "support": 7177.0
+    },
+    "Cold stress": {
+      "precision": 0.8918,
+      "recall": 0.8987,
+      "f1-score": 0.8952,
+      "support": 2842.0
+    },
+    "High humidity / fungal risk": {
+      "precision": 0.9155,
+      "recall": 0.9365,
+      "f1-score": 0.9259,
+      "support": 4616.0
+    },
+    "pH imbalance": {
+      "precision": 0.9114,
+      "recall": 0.9015,
+      "f1-score": 0.9064,
+      "support": 2772.0
+    },
+    "Nutrient deficiency (low EC)": {
+      "precision": 0.9182,
+      "recall": 0.9244,
+      "f1-score": 0.9213,
+      "support": 3147.0
+    },
+    "Nutrient excess (high EC)": {
+      "precision": 0.913,
+      "recall": 0.9326,
+      "f1-score": 0.9227,
+      "support": 2835.0
+    },
+    "Low light": {
+      "precision": 0.8524,
+      "recall": 0.8742,
+      "f1-score": 0.8631,
+      "support": 3322.0
+    },
+    "accuracy": 0.9472,
+    "macro avg": {
+      "precision": 0.9154,
+      "recall": 0.9235,
+      "f1-score": 0.9194,
+      "support": 69120.0
+    },
+    "weighted avg": {
+      "precision": 0.9476,
+      "recall": 0.9472,
+      "f1-score": 0.9474,
+      "support": 69120.0
+    }
+  },
+  "confusion_matrix_best_counts": [
+    [
+      37860,
+      63,
+      320,
+      104,
+      225,
+      144,
+      105,
+      71,
+      312
+    ],
+    [
+      101,
+      2982,
+      24,
+      13,
+      18,
+      19,
+      24,
+      10,
+      14
+    ],
+    [
+      172,
+      21,
+      6798,
+      6,
+      41,
+      16,
+      42,
+      41,
+      40
+    ],
+    [
+      133,
+      13,
+      13,
+      2554,
+      38,
+      7,
+      9,
+      47,
+      28
+    ],
+    [
+      125,
+      17,
+      21,
+      17,
+      4323,
+      13,
+      9,
+      37,
+      54
+    ],
+    [
+      102,
+      30,
+      23,
+      29,
+      15,
+      2499,
+      40,
+      24,
+      10
+    ],
+    [
+      95,
+      23,
+      38,
+      13,
+      18,
+      21,
+      2909,
+      5,
+      25
+    ],
+    [
+      75,
+      17,
+      19,
+      11,
+      29,
+      13,
+      7,
+      2644,
+      20
+    ],
+    [
+      165,
+      50,
+      21,
+      117,
+      15,
+      10,
+      23,
+      17,
+      2904
+    ]
+  ],
+  "top_features": {
+    "dev_ec": 0.1295,
+    "dev_heat": 0.0699,
+    "dev_cold": 0.0694,
+    "dev_light": 0.0641,
+    "dev_ph": 0.0562,
+    "light_r24": 0.0499,
+    "dev_rh": 0.0468,
+    "dev_temp": 0.0411,
+    "ec_r6": 0.0366,
+    "humidity_r6": 0.034,
+    "flow_rate": 0.0323,
+    "ec_r3": 0.0287,
+    "ph_r3": 0.0282,
+    "ec": 0.0282,
+    "humidity_r3": 0.0269,
+    "flow_rate_r3": 0.0242,
+    "ph_r6": 0.0229,
+    "ph": 0.0212
+  },
+  "leave_one_site_out": [
+    {
+      "held_out_site": "Islamabad (Rawat)",
+      "model": "Random Forest",
+      "accuracy": 0.9432,
+      "f1_macro": 0.9045
+    },
+    {
+      "held_out_site": "Islamabad (Rawat)",
+      "model": "XGBoost",
+      "accuracy": 0.947,
+      "f1_macro": 0.915
+    },
+    {
+      "held_out_site": "Lahore",
+      "model": "Random Forest",
+      "accuracy": 0.9489,
+      "f1_macro": 0.9059
+    },
+    {
+      "held_out_site": "Lahore",
+      "model": "XGBoost",
+      "accuracy": 0.9504,
+      "f1_macro": 0.9117
+    },
+    {
+      "held_out_site": "Faisalabad",
+      "model": "Random Forest",
+      "accuracy": 0.9414,
+      "f1_macro": 0.8996
+    },
+    {
+      "held_out_site": "Faisalabad",
+      "model": "XGBoost",
+      "accuracy": 0.9469,
+      "f1_macro": 0.9119
+    },
+    {
+      "held_out_site": "Multan",
+      "model": "Random Forest",
+      "accuracy": 0.9423,
+      "f1_macro": 0.9073
+    },
+    {
+      "held_out_site": "Multan",
+      "model": "XGBoost",
+      "accuracy": 0.9456,
+      "f1_macro": 0.9156
+    },
+    {
+      "held_out_site": "Karachi",
+      "model": "Random Forest",
+      "accuracy": 0.9411,
+      "f1_macro": 0.8877
+    },
+    {
+      "held_out_site": "Karachi",
+      "model": "XGBoost",
+      "accuracy": 0.9424,
+      "f1_macro": 0.8942
+    }
+  ],
+  "new_farms_test": [
+    {
+      "model": "Random Forest",
+      "accuracy": 0.9725,
+      "f1_macro": 0.9483,
+      "recall_macro": 0.9618
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.9744,
+      "f1_macro": 0.9548,
+      "recall_macro": 0.9711
+    }
+  ],
+  "yield": [
+    {
+      "model": "Linear Regression",
+      "rmse": 5.8391,
+      "mae": 4.4666,
+      "r2": 0.9136,
+      "rmse_loso": 5.8491,
+      "mae_loso": 4.4776,
+      "r2_loso": 0.9133
+    },
+    {
+      "model": "Random Forest",
+      "rmse": 5.1007,
+      "mae": 3.9085,
+      "r2": 0.9341,
+      "rmse_loso": 5.0771,
+      "mae_loso": 3.883,
+      "r2_loso": 0.9347
+    },
+    {
+      "model": "XGBoost",
+      "rmse": 4.2718,
+      "mae": 3.2586,
+      "r2": 0.9538,
+      "rmse_loso": 4.3164,
+      "mae_loso": 3.3016,
+      "r2_loso": 0.9528
+    }
+  ],
+  "yield_best": "XGBoost",
+  "yield_best_mae_kg_m2": 0.2998,
+  "early_warning": [
+    {
+      "model": "Logistic Regression",
+      "auc": 0.7111,
+      "accuracy": 0.6562,
+      "precision": 0.6739,
+      "recall": 0.6129,
+      "f1": 0.6419
+    },
+    {
+      "model": "Random Forest",
+      "auc": 0.7898,
+      "accuracy": 0.7218,
+      "precision": 0.7559,
+      "recall": 0.6598,
+      "f1": 0.7046
+    },
+    {
+      "model": "LSTM",
+      "auc": 0.7239,
+      "accuracy": 0.6628,
+      "precision": 0.754,
+      "recall": 0.489,
+      "f1": 0.5932
+    }
+  ],
+  "early_warning_info": {
+    "train_sequences": 9825,
+    "test_sequences": 4238,
+    "window_h": 24,
+    "horizon_h": 6,
+    "lstm_epochs": 36,
+    "lstm_train_s": 32.7
+  },
+  "disease": [
+    {
+      "model": "HOG + colour histogram + SVM",
+      "accuracy": 0.8194,
+      "f1_macro": 0.8201,
+      "train_s": 7.4116
+    },
+    {
+      "model": "MobileNetV2 (transfer learning)",
+      "accuracy": 0.9345,
+      "f1_macro": 0.9325,
+      "train_s": 320.2167
+    }
+  ],
+  "disease_info": {
+    "images": 2520,
+    "train": 1713,
+    "val": 303,
+    "test": 504,
+    "classes": [
+      "Tomato___Bacterial_spot",
+      "Tomato___Early_blight",
+      "Tomato___Late_blight",
+      "Tomato___Leaf_Mold",
+      "Tomato___Septoria_leaf_spot",
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "Tomato___healthy"
+    ],
+    "image_size": 160
+  },
+  "disease_report_mobilenet": {
+    "Bacterial spot": {
+      "precision": 0.8452,
+      "recall": 0.9861,
+      "f1-score": 0.9103,
+      "support": 72.0
+    },
+    "Early blight": {
+      "precision": 0.9623,
+      "recall": 0.7083,
+      "f1-score": 0.816,
+      "support": 72.0
+    },
+    "Late blight": {
+      "precision": 0.8974,
+      "recall": 0.9722,
+      "f1-score": 0.9333,
+      "support": 72.0
+    },
+    "Leaf mould": {
+      "precision": 0.9589,
+      "recall": 0.9722,
+      "f1-score": 0.9655,
+      "support": 72.0
+    },
+    "Septoria leaf spot": {
+      "precision": 0.9333,
+      "recall": 0.9722,
+      "f1-score": 0.9524,
+      "support": 72.0
+    },
+    "Tomato yellow leaf curl virus": {
+      "precision": 1.0,
+      "recall": 0.9306,
+      "f1-score": 0.964,
+      "support": 72.0
+    },
+    "Healthy leaf": {
+      "precision": 0.973,
+      "recall": 1.0,
+      "f1-score": 0.9863,
+      "support": 72.0
+    },
+    "accuracy": 0.9345,
+    "macro avg": {
+      "precision": 0.9386,
+      "recall": 0.9345,
+      "f1-score": 0.9325,
+      "support": 504.0
+    },
+    "weighted avg": {
+      "precision": 0.9386,
+      "recall": 0.9345,
+      "f1-score": 0.9325,
+      "support": 504.0
+    }
+  },
+  "recommendation_examples": [
+    {
+      "crop": "Lettuce",
+      "site": "Multan",
+      "actual": "Healthy",
+      "predicted": "Healthy",
+      "confidence": 0.967,
+      "severity": "None",
+      "ec": 1.43,
+      "ph": 6.59,
+      "temp": 19.2,
+      "rh": 71.3,
+      "top_action": "All monitored parameters are within the crop's optimum range."
+    },
+    {
+      "crop": "Spinach",
+      "site": "Karachi",
+      "actual": "Water stress",
+      "predicted": "Water stress",
+      "confidence": 0.997,
+      "severity": "High",
+      "ec": 2.12,
+      "ph": 6.6,
+      "temp": 19.3,
+      "rh": 61.0,
+      "top_action": "Restore nutrient flow immediately: check pump, power supply and blocked channels/emitters."
+    },
+    {
+      "crop": "Spinach",
+      "site": "Karachi",
+      "actual": "Heat stress",
+      "predicted": "Heat stress",
+      "confidence": 0.999,
+      "severity": "High",
+      "ec": 2.24,
+      "ph": 6.58,
+      "temp": 29.6,
+      "rh": 64.7,
+      "top_action": "Bring air temperature from 29.6 \u00b0C down to below 21 \u00b0C (Spinach heat-stress limit about 26 \u00b0C)."
+    },
+    {
+      "crop": "Tomato",
+      "site": "Islamabad (Rawat)",
+      "actual": "Cold stress",
+      "predicted": "Cold stress",
+      "confidence": 0.999,
+      "severity": "High",
+      "ec": 2.58,
+      "ph": 6.11,
+      "temp": 8.6,
+      "rh": 71.1,
+      "top_action": "Raise air temperature from 8.6 \u00b0C to at least 18 \u00b0C for Tomato."
+    },
+    {
+      "crop": "Tomato",
+      "site": "Faisalabad",
+      "actual": "High humidity / fungal risk",
+      "predicted": "High humidity / fungal risk",
+      "confidence": 1.0,
+      "severity": "High",
+      "ec": 2.57,
+      "ph": 6.38,
+      "temp": 24.2,
+      "rh": 94.7,
+      "top_action": "Reduce humidity from 95% to 60-80% for Tomato."
+    },
+    {
+      "crop": "Cucumber",
+      "site": "Lahore",
+      "actual": "pH imbalance",
+      "predicted": "pH imbalance",
+      "confidence": 0.999,
+      "severity": "High",
+      "ec": 1.51,
+      "ph": 3.82,
+      "temp": 18.3,
+      "rh": 65.4,
+      "top_action": "Raise pH from 3.82 to 5.0-5.5 for Cucumber."
+    },
+    {
+      "crop": "Spinach",
+      "site": "Lahore",
+      "actual": "Nutrient deficiency (low EC)",
+      "predicted": "Nutrient deficiency (low EC)",
+      "confidence": 0.999,
+      "severity": "High",
+      "ec": 0.91,
+      "ph": 6.89,
+      "temp": 20.5,
+      "rh": 80.0,
+      "top_action": "Raise EC from 0.91 to 1.8-2.3 mS/cm (target 2.0) for Spinach."
+    },
+    {
+      "crop": "Lettuce",
+      "site": "Faisalabad",
+      "actual": "Nutrient excess (high EC)",
+      "predicted": "Nutrient excess (high EC)",
+      "confidence": 0.998,
+      "severity": "High",
+      "ec": 2.84,
+      "ph": 6.48,
+      "temp": 20.4,
+      "rh": 76.4,
+      "top_action": "Lower EC from 2.84 to 1.2-1.8 mS/cm for Lettuce (dilute about 58% with fresh water)."
+    },
+    {
+      "crop": "Cucumber",
+      "site": "Lahore",
+      "actual": "Low light",
+      "predicted": "Low light",
+      "confidence": 0.992,
+      "severity": "High",
+      "ec": 1.87,
+      "ph": 5.52,
+      "temp": 16.5,
+      "rh": 73.6,
+      "top_action": "Add supplemental LED grow lights to reach the crop's daily light requirement (common during Punjab winter smog/fog)."
+    }
+  ]
+}
